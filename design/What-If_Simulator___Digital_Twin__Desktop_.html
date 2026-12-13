@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What-If Simulator &amp; Digital Twin — Kora Pulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="068c553cba234c64===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'scale-bg': '#E6F4F1',
+        'scale-text': '#005049',
+        'hold-bg': '#FFEDE3',
+        'hold-text': '#6F3800',
+        'risk-bg': '#FFDAD6',
+        'risk-text': '#93000A',
+        'light-primary': '#00355F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F4C81',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#005049',
+        'light-tertiary': '#8D4F15',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE3',
+        'light-on-tertiary-container': '#6F3800',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F7F9',
+        'light-on-background': '#191C1F',
+        'light-surface': '#F4F7F9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF1F5',
+        'light-surface-container': '#E7ECF1',
+        'light-surface-container-high': '#DFE5EC',
+        'light-on-surface': '#191C1F',
+        'light-on-surface-variant': '#42474F',
+        'light-outline': '#727780',
+        'light-outline-variant': '#C2C7D1',
+        'dark-primary': '#A0C9FF',
+        'dark-on-primary': '#00325A',
+        'dark-primary-container': '#0F4C81',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#FFB780',
+        'dark-on-tertiary': '#4E2600',
+        'dark-tertiary-container': '#743B00',
+        'dark-on-tertiary-container': '#FFEDE3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111317',
+        'dark-on-background': '#E2E2E7',
+        'dark-surface': '#111317',
+        'dark-surface-container-lowest': '#0C0E12',
+        'dark-surface-container-low': '#191C1F',
+        'dark-surface-container': '#1D2023',
+        'dark-surface-container-high': '#282A2E',
+        'dark-on-surface': '#E2E2E7',
+        'dark-on-surface-variant': '#C2C7D1',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#42474F',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen">
+  <div class="min-h-screen flex flex-col">
+    <!-- Top App Bar (Exact Shell Parity) -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-20">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-8 h-8 rounded-DEFAULT bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">analytics</span>
+          </div>
+          <div>
+            <span class="font-title text-title-md text-light-on-surface block">Kora Pulse · Autonomous Agent</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant">Kora Botanics — Q4 Hydration Serum</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary sections" class="flex items-center gap-gutter-sm">
+          <a href="#audit" class="px-gutter-md py-gutter-xs rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">Campaign Audit</a>
+          <a href="#creative" class="px-gutter-md py-gutter-xs rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">Creative Intelligence</a>
+          <a href="#simulator" aria-current="page" class="px-gutter-md py-gutter-xs rounded-DEFAULT bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-lg">What-If Simulator</a>
+          <a href="#report" class="px-gutter-md py-gutter-xs rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">Decision Report</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-light-surface-container-lowest text-light-primary rounded-DEFAULT border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Export Audit CSV</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="max-w-[1280px] w-full mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg flex-1">
+      <!-- Hypothetical Simulation Banner -->
+      <div class="bg-hold-bg border border-light-outline-variant rounded-DEFAULT px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-hold-text" aria-hidden="true">science</span>
+          <span class="font-label text-label-lg text-hold-text">HYPOTHETICAL DIGITAL TWIN</span>
+          <span class="font-body text-body-sm text-light-on-surface">Simulated intervals only — live campaigns are never modified by this engine.</span>
+        </div>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">90d Backtest MAPE: 6.4%</span>
+      </div>
+
+      <!-- Header & Scenario Selector -->
+      <section class="flex items-end justify-between gap-gutter-lg">
+        <div>
+          <h1 class="font-headline text-display-md text-light-on-surface text-balance">What-If Simulator &amp; Predictive Twin</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty mt-gutter-xs">
+            Test budget shifts, market pauses, and CPA shocks with 90% prediction intervals and Governance Agent validation.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm" role="group" aria-label="Simulation scenarios">
+          <button data-scenario="conservative" type="button" aria-pressed="true" class="sim-btn px-gutter-md py-gutter-xs bg-light-primary text-light-on-primary rounded-full border border-light-primary font-label text-label-lg transition-colors duration-state-change">Conservative ($35k)</button>
+          <button data-scenario="growth" type="button" aria-pressed="false" class="sim-btn px-gutter-md py-gutter-xs bg-light-surface-container-lowest text-light-on-surface-variant rounded-full border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">Evidence Growth ($39k)</button>
+          <button data-scenario="stress" type="button" aria-pressed="false" class="sim-btn px-gutter-md py-gutter-xs bg-light-surface-container-lowest text-light-on-surface-variant rounded-full border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">Stress: +15% CPA Shock</button>
+        </div>
+      </section>
+
+      <!-- 4-Card Predictive Interval Strip -->
+      <section class="grid grid-cols-4 gap-gutter-md items-stretch">
+        <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface-variant">Predicted CPA (90% CI)</span>
+          <div>
+            <p id="sim-cpa" class="font-mono text-mono-lg text-light-on-surface tabular-nums">$30.80</p>
+            <p id="sim-cpa-ci" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Interval: $28.40 – $33.90</p>
+          </div>
+        </article>
+
+        <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface-variant">Expected Fulfilled Orders</span>
+          <div>
+            <p id="sim-orders" class="font-mono text-mono-lg text-light-secondary tabular-nums">1,136</p>
+            <p id="sim-orders-ci" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Interval: 1,032 – 1,232</p>
+          </div>
+        </article>
+
+        <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface-variant">Projected Return Rate</span>
+          <div>
+            <p id="sim-return" class="font-mono text-mono-lg text-light-on-surface tabular-nums">5.1%</p>
+            <p id="sim-return-ci" class="font-mono text-mono-sm text-light-secondary tabular-nums">Guardrail &lt;= 8.0% · Safe</p>
+          </div>
+        </article>
+
+        <article class="h-full bg-light-surface-container-low border border-light-outline-variant rounded-DEFAULT p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface-variant">Unallocated Reserve</span>
+            <span id="sim-conf-badge" class="px-gutter-sm py-gutter-xs bg-scale-bg text-scale-text rounded-full font-label text-label-sm">HIGH CONF</span>
+          </div>
+          <div>
+            <p id="sim-reserve" class="font-mono text-mono-lg text-light-on-surface tabular-nums">$10,000</p>
+            <p id="sim-spend-note" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Simulated Spend: $35,000</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Main Grid: Baseline vs Proposed Comparison (7 cols) + Multi-Agent Governance & Autonomy Gate (5 cols) -->
+      <section class="grid grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left 7 cols: Baseline vs Simulated Scenario + Required Assumptions -->
+        <div class="col-span-7 flex flex-col gap-gutter-md">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT overflow-hidden">
+            <header class="px-gutter-md py-gutter-sm bg-light-surface-container-low border-b border-light-outline-variant flex items-center justify-between">
+              <h2 class="font-title text-title-md text-light-on-surface">Baseline vs. Simulated Outcome</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">Causal MMM + Backtest</span>
+            </header>
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant">
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Metric</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant text-right">Current Baseline</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant text-right">Simulated Scenario</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant text-right">Delta</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">Simulated Ad Spend</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">$35,000</td>
+                  <td id="tbl-spend" class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface text-right tabular-nums">$35,000</td>
+                  <td id="tbl-spend-d" class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant text-right tabular-nums">$0</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">Projected Revenue</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">$104,512</td>
+                  <td id="tbl-rev" class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface text-right tabular-nums">$104,512</td>
+                  <td id="tbl-rev-d" class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-secondary text-right tabular-nums">+$0</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">Blended ROAS (Fulfilled)</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">2.99x</td>
+                  <td id="tbl-roas" class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface text-right tabular-nums">2.99x</td>
+                  <td id="tbl-roas-d" class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant text-right tabular-nums">0.00x</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">LTV-Adjusted 90d Margin</td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">+$28,400</td>
+                  <td id="tbl-ltv" class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-secondary text-right tabular-nums">+$28,400</td>
+                  <td id="tbl-ltv-d" class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant text-right tabular-nums">$0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Required Assumptions & Model Limitations -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-DEFAULT p-gutter-md flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-light-on-surface">Required Assumptions &amp; Limitations</h3>
+            <p id="sim-assumptions" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              Assumes 7-day return rate holds near 4.2%–5.8% and Meta Reels weekly frequency stays below 2.6x. TikTok Spark (n=28) excluded from scaling due to incomplete attribution.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right 5 cols: Multi-Agent Governance Gate & Autonomy Level -->
+        <aside class="col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <span class="font-mono text-mono-sm text-light-primary">MULTI-AGENT ORCHESTRATION</span>
+              <h2 class="font-title text-title-lg text-light-on-surface">Governance &amp; Autonomy Gate</h2>
+            </div>
+            <span id="gov-badge" class="px-gutter-sm py-gutter-xs bg-scale-bg text-scale-text rounded-full font-label text-label-sm">GOV APPROVED</span>
+          </header>
+
+          <!-- Compact Agent Consensus List -->
+          <div class="flex flex-col gap-gutter-xs font-body text-body-sm">
+            <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant">
+              <span class="text-light-on-surface">Agent C · Predictive Analytics</span>
+              <span id="ag-c" class="font-mono text-mono-sm text-light-secondary">88% Conf · Valid</span>
+            </div>
+            <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant">
+              <span class="text-light-on-surface">Agent D · Financial Optimization</span>
+              <span id="ag-d" class="font-mono text-mono-sm text-light-secondary">Within $45k Cap</span>
+            </div>
+            <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant">
+              <span class="text-light-on-surface">Agent F · Experimentation</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">Geo Holdout Ready</span>
+            </div>
+            <div class="flex items-center justify-between py-gutter-xs">
+              <span class="font-semibold text-light-on-surface">Agent G · Governance Gate</span>
+              <span id="ag-g" class="font-mono text-mono-sm text-light-secondary">Pass · Human Sign-Off</span>
+            </div>
+          </div>
+
+          <!-- Autonomy Level Control -->
+          <div class="bg-light-surface-container-low p-gutter-sm rounded-DEFAULT border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">EXECUTION AUTONOMY LEVEL</span>
+            <div class="grid grid-cols-3 gap-gutter-xs">
+              <button type="button" class="auto-btn px-gutter-xs py-gutter-xs rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm">L1 · Analysis</button>
+              <button type="button" class="auto-btn px-gutter-xs py-gutter-xs rounded-DEFAULT border border-light-primary bg-light-primary text-light-on-primary font-label text-label-sm">L2 · Approval</button>
+              <button type="button" class="auto-btn px-gutter-xs py-gutter-xs rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-sm">L3 · Bounded</button>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <button id="sim-promote-btn" type="button" class="flex-1 py-gutter-sm px-gutter-md bg-light-primary text-light-on-primary rounded-DEFAULT font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              Submit Scenario for Approval
+            </button>
+            <button type="button" class="py-gutter-sm px-gutter-md bg-light-error text-light-on-error rounded-DEFAULT font-label text-label-lg">
+              Emergency Pause
+            </button>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const SCENARIOS = {
+      conservative: {
+        cpa: '$30.80', cpaCi: 'Interval: $28.40 – $33.90',
+        orders: '1,136', ordersCi: 'Interval: 1,032 – 1,232',
+        ret: '5.1%', retCi: 'Guardrail <= 8.0% · Safe',
+        confBadge: 'HIGH CONF', confClass: 'bg-scale-bg text-scale-text',
+        reserve: '$10,000', spendNote: 'Simulated Spend: $35,000',
+        tblSpend: '$35,000', tblSpendD: '$0',
+        tblRev: '$104,512', tblRevD: '+$0',
+        tblRoas: '2.99x', tblRoasD: '0.00x',
+        tblLtv: '+$28,400', tblLtvD: '$0',
+        assumptions: 'Assumes 7-day return rate holds near 4.2%–5.8% and Meta Reels weekly frequency stays below 2.6x. TikTok Spark (n=28) excluded from scaling due to incomplete attribution.',
+        govBadge: 'GOV APPROVED', govClass: 'bg-scale-bg text-scale-text',
+        agC: '88% Conf · Valid', agD: 'Within $45k Cap', agG: 'Pass · Human Sign-Off'
+      },
+      growth: {
+        cpa: '$32.10', cpaCi: 'Interval: $29.10 – $36.40',
+        orders: '1,215', ordersCi: 'Interval: 1,071 – 1,340',
+        ret: '5.4%', retCi: 'Guardrail <= 8.0% · Safe',
+        confBadge: 'MODERATE', confClass: 'bg-hold-bg text-hold-text',
+        reserve: '$6,000', spendNote: 'Simulated Spend: $39,000',
+        tblSpend: '$39,000', tblSpendD: '+$4,000',
+        tblRev: '$112,710', tblRevD: '+$8,198',
+        tblRoas: '2.89x', tblRoasD: '-0.10x',
+        tblLtv: '+$31,150', tblLtvD: '+$2,750',
+        assumptions: 'Releases $4,000 from reserve into CR-104 only if Meta Reels frequency remains < 2.6x. Assumes marginal CPA degradation of +4.2% at higher daily spend.',
+        govBadge: 'GOV APPROVED', govClass: 'bg-scale-bg text-scale-text',
+        agC: '74% Conf · Marginal', agD: 'Within $45k Cap', agG: 'Pass · L2 Approval Req'
+      },
+      stress: {
+        cpa: '$35.42', cpaCi: 'Interval: $32.10 – $40.80',
+        orders: '918', ordersCi: 'Interval: 796 – 1,012',
+        ret: '7.4%', retCi: 'Near 8.0% Guardrail',
+        confBadge: 'STRESS TEST', confClass: 'bg-risk-bg text-risk-text',
+        reserve: '$12,500', spendNote: 'Simulated Spend: $32,500',
+        tblSpend: '$32,500', tblSpendD: '-$2,500',
+        tblRev: '$84,456', tblRevD: '-$20,056',
+        tblRoas: '2.60x', tblRoasD: '-0.39x',
+        tblLtv: '+$18,900', tblLtvD: '-$9,500',
+        assumptions: 'Models +15% CPM/CPA inflation and +2.0% return-rate shock. Governance Agent automatically trims AD-108 and expands unallocated reserve to $12,500.',
+        govBadge: 'GUARDRAIL ALERT', govClass: 'bg-risk-bg text-risk-text',
+        agC: '62% Conf · High Var', agD: 'Defensive Hold', agG: 'Blocks Unbounded Scale'
+      }
+    };
+
+    const simBtns = document.querySelectorAll('.sim-btn');
+    simBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = SCENARIOS[btn.dataset.scenario];
+        if (!s) return;
+        simBtns.forEach(b => {
+          const sel = b === btn;
+          b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+          b.className = sel
+            ? 'sim-btn px-gutter-md py-gutter-xs bg-light-primary text-light-on-primary rounded-full border border-light-primary font-label text-label-lg transition-colors duration-state-change'
+            : 'sim-btn px-gutter-md py-gutter-xs bg-light-surface-container-lowest text-light-on-surface-variant rounded-full border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change';
+        });
+        document.getElementById('sim-cpa').textContent = s.cpa;
+        document.getElementById('sim-cpa-ci').textContent = s.cpaCi;
+        document.getElementById('sim-orders').textContent = s.orders;
+        document.getElementById('sim-orders-ci').textContent = s.ordersCi;
+        document.getElementById('sim-return').textContent = s.ret;
+        document.getElementById('sim-return-ci').textContent = s.retCi;
+        const cb = document.getElementById('sim-conf-badge');
+        cb.textContent = s.confBadge;
+        cb.className = 'px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm ' + s.confClass;
+        document.getElementById('sim-reserve').textContent = s.reserve;
+        document.getElementById('sim-spend-note').textContent = s.spendNote;
+        document.getElementById('tbl-spend').textContent = s.tblSpend;
+        document.getElementById('tbl-spend-d').textContent = s.tblSpendD;
+        document.getElementById('tbl-rev').textContent = s.tblRev;
+        document.getElementById('tbl-rev-d').textContent = s.tblRevD;
+        document.getElementById('tbl-roas').textContent = s.tblRoas;
+        document.getElementById('tbl-roas-d').textContent = s.tblRoasD;
+        document.getElementById('tbl-ltv').textContent = s.tblLtv;
+        document.getElementById('tbl-ltv-d').textContent = s.tblLtvD;
+        document.getElementById('sim-assumptions').textContent = s.assumptions;
+        const gb = document.getElementById('gov-badge');
+        gb.textContent = s.govBadge;
+        gb.className = 'px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm ' + s.govClass;
+        document.getElementById('ag-c').textContent = s.agC;
+        document.getElementById('ag-d').textContent = s.agD;
+        document.getElementById('ag-g').textContent = s.agG;
+      });
+    });
+  </script>
+
+
+</body></html>

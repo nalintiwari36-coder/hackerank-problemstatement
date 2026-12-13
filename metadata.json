@@ -1,0 +1,6 @@
+{
+  "name": "Kora Pulse — What-If Simulator & Digital Twin",
+  "description": "Predictive campaign digital twin, causal MMM what-if simulator, creative intelligence, and multi-agent governance workspace for Kora Botanics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
